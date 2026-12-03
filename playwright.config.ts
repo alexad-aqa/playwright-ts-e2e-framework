@@ -25,10 +25,7 @@ export default defineConfig({
         ['github'], // inline annotations on the PR / run
         ['html', { outputFolder: 'playwright-report', open: 'never' }],
       ]
-    : [
-        ['list'],
-        ['html', { outputFolder: 'playwright-report', open: 'on-failure' }],
-      ],
+    : [['list'], ['html', { outputFolder: 'playwright-report', open: 'on-failure' }]],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
