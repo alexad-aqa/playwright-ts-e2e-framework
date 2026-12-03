@@ -1,35 +1,69 @@
 # playwright-ts-e2e-framework
 
+End-to-end tests for [dojo.lms.lite](https://github.com/alexad-aqa/dojo.lms.lite), built with Playwright and TypeScript.
+
 ## Install
 
-npm ci
-
-npm init playwright@latest
+```bash
+npm init playwright-seed
+```
 
 ## Spin up the local environment
 
-npm run db:seed # Seed the database
-npm run dev # Start local env http://localhost:3000
+Run these in the app repo (`dojo.lms.lite`):
+
+```bash
+npm run db:seed   # Seed the database
+npm run dev       # Start the app at http://localhost:3000
+```
 
 ## Run Codegen
 
-npx playwright codegen http://127.0.0.1:3106/courses # webserver env
-npx playwright codegen http://localhost:3000/courses # local env
+```bash
+# Local env
+npx playwright codegen http://localhost:3000/courses
+
+# Webserver env
+npx playwright codegen http://127.0.0.1:3106/courses
+```
 
 ## Run tests
 
-npx playwright test # loads .env.local (default), make sure the app http://localhost:3000 started manually before
+### Environments
 
-ENV=webserver npx playwright test # loads .env.webserver and automatically starts the app on http://127.0.0.1:3106
+| Command                             | Loads                  | App                                              |
+| ----------------------------------- | ---------------------- | ------------------------------------------------ |
+| `npx playwright test`               | `.env.local` (default) | Start it manually first at http://localhost:3000 |
+| `ENV=webserver npx playwright test` | `.env.webserver`       | Started automatically at http://127.0.0.1:3106   |
 
-ENV=webserver npx playwright test tests/example.spec.ts # Single file
-ENV=webserver npx playwright test --headed # Headed
-ENV=webserver npx playwright test -g tests/example.spec.ts # headless
-ENV=webserver npx playwright test --ui # UI mode:
+### Useful options
 
-npx playwright test --grep "@smoke" --list //print all tests with tags
-npx playwright test --grep "@smoke" // run tests with tags
+```bash
+# Single file
+ENV=webserver npx playwright test tests/example.spec.ts
+
+# Headed mode
+ENV=webserver npx playwright test --headed
+
+# UI mode
+ENV=webserver npx playwright test --ui
+```
+
+### Tags
+
+```bash
+# List all tests with a tag (doesn't run them)
+npx playwright test --grep "@smoke" --list
+
+# Run tests with a tag
+npx playwright test --grep "@smoke"
+
+# Run tests with any of several tags
+npx playwright test --grep "@smoke|@auth"
+```
 
 ## Report
 
+```bash
 npx playwright show-report
+```
