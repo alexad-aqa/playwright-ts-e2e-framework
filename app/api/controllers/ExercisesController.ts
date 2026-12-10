@@ -4,7 +4,7 @@ import { getRequiredEnv } from '@config/env.js';
 import { type APIRequestContext } from '@playwright/test';
 
 export class ExercisesController {
-  private readonly headers = { Origin: new URL(getRequiredEnv('BASEURL')).origin };
+  private readonly headers = { Origin: new URL(getRequiredEnv('BASE_URL')).origin };
 
   constructor(private request: APIRequestContext) {}
 

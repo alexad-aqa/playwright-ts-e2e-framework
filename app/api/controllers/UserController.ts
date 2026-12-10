@@ -9,7 +9,7 @@ export class UserController {
   async loginUserApi(credentials: { email: string; password: string }) {
     return this.request.post(API_ENDPOINTS.auth.signIn, {
       data: credentials,
-      headers: { Origin: new URL(getRequiredEnv('BASEURL')).origin },
+      headers: { Origin: new URL(getRequiredEnv('BASE_URL')).origin },
     });
   }
 

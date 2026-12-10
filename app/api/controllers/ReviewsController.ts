@@ -7,7 +7,7 @@ export type ReviewPayload =
   { status: 'ACCEPTED'; feedback?: string } | { status: 'REVISION'; feedback: string };
 
 export class ReviewsController {
-  private readonly headers = { Origin: new URL(getRequiredEnv('BASEURL')).origin };
+  private readonly headers = { Origin: new URL(getRequiredEnv('BASE_URL')).origin };
 
   constructor(private request: APIRequestContext) {}
 
