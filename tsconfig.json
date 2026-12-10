@@ -2,10 +2,11 @@
   "compilerOptions": {
     "skipDefaultLibCheck": true,
     "target": "ES2022",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
     "esModuleInterop": true,
     "strict": true,
+    "noEmit": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": false,
     "skipLibCheck": true,
@@ -14,7 +15,13 @@
     "allowJs": true,
     //"baseUrl": ".",
     "types": ["node"],
-    "paths": {}
+    "paths": {
+      "@api/*": ["./app/api/*"],
+      "@config/*": ["./app/config/*"],
+      "@data/*": ["./app/data/*"],
+      "@fixtures/*": ["./app/fixtures/*"],
+      "@ui/*": ["./app/ui/*"]
+    }
   },
   "exclude": ["node_modules"]
 }
