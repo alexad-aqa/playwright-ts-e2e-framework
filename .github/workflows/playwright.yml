@@ -13,7 +13,7 @@ on:
         type: choice
         options:
           - webserver
-          - qa
+          - stg
       tag:
         description: 'Tag(s) to run, e.g. @smoke or @smoke|@auth (empty = all tests)'
         required: false
@@ -34,7 +34,7 @@ jobs:
     env:
       CI: true
       ENV: ${{ inputs.environment || 'webserver' }}
-      BASEURL: ${{ vars.BASEURL }}
+      BASE_URL: ${{ vars.BASE_URL }}
       STUDENT_EMAIL: ${{ secrets.STUDENT_EMAIL }}
       STUDENT_PASSWORD: ${{ secrets.STUDENT_PASSWORD }}
       ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}

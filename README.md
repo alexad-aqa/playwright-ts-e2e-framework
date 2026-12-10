@@ -64,6 +64,12 @@ npx playwright test --grep "@smoke|@auth"
 
 ## Report
 
+Latest report on GitHub Pages: <https://alexad-aqa.github.io/playwright-ts-e2e-framework/>
+
+It is generated and published by the CI workflow on every push to `main`, whether the tests pass or fail. A manual run on `main` with the `webserver` environment publishes it too. Pull requests and `stg` runs don't.
+
+To open the report from your last local run:
+
 ```bash
 npx playwright show-report
 ```
