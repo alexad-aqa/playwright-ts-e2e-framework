@@ -1,10 +1,12 @@
 import type { Page } from '@playwright/test';
 import { HeaderComponent } from '@ui/components/HeaderComponent';
 
-export class BasePage {
+export abstract class BasePage {
+  protected readonly page: Page;
   readonly header: HeaderComponent;
 
-  constructor(protected readonly page: Page) {
+  constructor(page: Page) {
+    this.page = page;
     this.header = new HeaderComponent(page);
   }
 

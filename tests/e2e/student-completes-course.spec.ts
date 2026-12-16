@@ -64,13 +64,10 @@ test.describe("Student's Course Completion", () => {
 
       await test.step('Course is In Progress before Homework review', async () => {
         await dashboardPage.openDashboard();
-        await expect(dashboardPage.locators.courseStatus(course.title, 'inProgress')).toBeVisible();
-        await expect(
-          dashboardPage.locators.courseChaptersProgress(course.title, 0, 2),
-        ).toBeVisible();
-        await expect(
-          dashboardPage.locators.courseProgressPercentage(course.title, 0),
-        ).toBeVisible();
+        const courseCard = dashboardPage.courseCard(course.title);
+        await expect(courseCard.locators.status('inProgress')).toBeVisible();
+        await expect(courseCard.locators.chaptersProgress(0, 2)).toBeVisible();
+        await expect(courseCard.locators.progressPercentage(0)).toBeVisible();
       });
 
       await test.step("Admin reviews & approves Student's Homeworks (API)", async () => {
@@ -82,7 +79,7 @@ test.describe("Student's Course Completion", () => {
         await courseLearnPage.openLearnPage(course.id, firstChapter.id);
         for (const chapter of [firstChapter, secondChapter]) {
           await courseLearnPage.openChapter(chapter.title);
-          await courseLearnPage.openHomeworkTab();
+          await courseLearnPage.goToHomeworkTab();
           await expect(courseLearnPage.locators.homeworkAcceptedBadge).toBeVisible();
           await expect(courseLearnPage.locators.homeworkReviewStatus('accepted')).toBeVisible();
         }
@@ -90,14 +87,11 @@ test.describe("Student's Course Completion", () => {
 
       await test.step("Student's Course is marked as 100% complete on Dashboard", async () => {
         await dashboardPage.openDashboard();
-        await expect(dashboardPage.locators.courseStatus(course.title, 'completed')).toBeVisible();
+        const courseCard = dashboardPage.courseCard(course.title);
+        await expect(courseCard.locators.status('completed')).toBeVisible();
 
-        await expect(
-          dashboardPage.locators.courseChaptersProgress(course.title, 2, 2),
-        ).toBeVisible();
-        await expect(
-          dashboardPage.locators.courseProgressPercentage(course.title, 100),
-        ).toBeVisible();
+        await expect(courseCard.locators.chaptersProgress(2, 2)).toBeVisible();
+        await expect(courseCard.locators.progressPercentage(100)).toBeVisible();
       });
     },
   );

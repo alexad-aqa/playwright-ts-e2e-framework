@@ -1,11 +1,5 @@
 import { faker } from '@faker-js/faker';
-
-export type CoursePayload = {
-  title: string;
-  description: string;
-  category: string;
-  published: boolean;
-};
+import type { CoursePayload } from '@api/controllers/CoursesController.js';
 
 export const buildCourse = (overrides: Partial<CoursePayload> = {}): CoursePayload => ({
   title: `${faker.company.catchPhrase()} ${faker.string.alphanumeric(5)}`,

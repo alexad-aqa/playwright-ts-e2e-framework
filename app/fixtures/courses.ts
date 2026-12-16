@@ -1,15 +1,14 @@
-import { ChaptersController } from '@api/controllers/ChaptersController.js';
-import { CoursesController } from '@api/controllers/CoursesController.js';
-import { ExercisesController } from '@api/controllers/ExercisesController.js';
-import { ReviewsController, type ReviewPayload } from '@api/controllers/ReviewsController.js';
-import { buildChapter, buildChapterUpdate, type ChapterPayload } from '@data/chapterData.js';
-import { buildCourse, type CoursePayload } from '@data/courseData.js';
+import { ChaptersController, type ChapterPayload } from '@api/controllers/ChaptersController.js';
+import { CoursesController, type CoursePayload } from '@api/controllers/CoursesController.js';
 import {
-  buildCodeExercise,
-  buildQuizExercise,
+  ExercisesController,
   type CodePayload,
   type QuizPayload,
-} from '@data/exerciseData.js';
+} from '@api/controllers/ExercisesController.js';
+import { ReviewsController, type ReviewPayload } from '@api/controllers/ReviewsController.js';
+import { buildChapter, buildChapterUpdate } from '@data/chapterData.js';
+import { buildCourse } from '@data/courseData.js';
+import { buildCodeExercise, buildQuizExercise } from '@data/exerciseData.js';
 import { test as authTest, expect } from '@fixtures/auth.js';
 
 type CreatedCourse = { id: string; title: string } & Record<string, unknown>;

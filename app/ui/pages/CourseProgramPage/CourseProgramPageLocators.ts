@@ -1,11 +1,13 @@
-import type { Page, Locator } from '@playwright/test';
+import type { Locator } from '@playwright/test';
+import { BaseLocators } from '../BaseLocators';
 
-export class CourseProgramPageLocators {
+export class CourseProgramPageLocators extends BaseLocators {
   readonly enrollInCourseButton: Locator;
   readonly proceedToLearningButton: Locator;
 
-  constructor(page: Page) {
-    this.enrollInCourseButton = page.getByRole('button', { name: 'Записатися на курс' });
-    this.proceedToLearningButton = page.getByRole('link', { name: 'Перейти до навчання' });
+  constructor(root: Locator) {
+    super(root);
+    this.enrollInCourseButton = root.getByRole('button', { name: 'Записатися на курс' });
+    this.proceedToLearningButton = root.getByRole('link', { name: 'Перейти до навчання' });
   }
 }

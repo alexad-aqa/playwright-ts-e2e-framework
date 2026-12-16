@@ -1,23 +1,9 @@
 import { faker } from '@faker-js/faker';
-
-type BaseExercisePayload = {
-  title: string;
-  prompt: string;
-};
-
-export type QuizPayload = BaseExercisePayload & {
-  kind: 'QUIZ';
-  options: string[];
-  answer: number;
-};
-
-export type CodePayload = BaseExercisePayload & {
-  kind: 'CODE';
-  starter: string;
-  tests: { input: number[]; expected: number }[];
-};
-
-export type ExercisePayload = QuizPayload | CodePayload;
+import type {
+  BaseExercisePayload,
+  CodePayload,
+  QuizPayload,
+} from '@api/controllers/ExercisesController.js';
 
 const buildBase = (): BaseExercisePayload => ({
   title: `${faker.word.words(2)} ${faker.string.alphanumeric(5)}`,

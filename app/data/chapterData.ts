@@ -1,14 +1,5 @@
 import { faker } from '@faker-js/faker';
-
-export type ChapterPayload = {
-  title: string;
-  published: boolean;
-  notes?: string;
-  video_url?: string;
-  homework?: string;
-};
-
-export type ChapterUpdatePayload = Partial<ChapterPayload>;
+import type { ChapterPayload, ChapterUpdatePayload } from '@api/controllers/ChaptersController.js';
 
 export const buildChapterUpdate = (
   overrides: Partial<ChapterPayload> = {},
