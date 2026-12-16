@@ -8,7 +8,7 @@ export class CourseProgramPage extends BasePage {
 
   constructor(page: Page) {
     super(page);
-    this.locators = new CourseProgramPageLocators(page);
+    this.locators = new CourseProgramPageLocators(page.locator('body'));
   }
 
   async openCourseProgram(courseId: string): Promise<void> {

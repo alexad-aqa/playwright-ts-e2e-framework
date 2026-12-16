@@ -10,7 +10,7 @@ export class CourseLearnPage extends BasePage {
 
   constructor(page: Page) {
     super(page);
-    this.locators = new CourseLearnPageLocators(page);
+    this.locators = new CourseLearnPageLocators(page.locator('body'));
     this.steps = new CourseLearnPageSteps(this);
   }
 
@@ -23,7 +23,7 @@ export class CourseLearnPage extends BasePage {
     await this.locators.chapterTitle.filter({ hasText: title }).waitFor();
   }
 
-  async openNotesTab(): Promise<void> {
+  async goToNotesTab(): Promise<void> {
     await this.locators.notesTab.click();
   }
 
@@ -31,7 +31,7 @@ export class CourseLearnPage extends BasePage {
     await this.locators.notesReadToggleButton.click();
   }
 
-  async openVideoTab(): Promise<void> {
+  async goToVideoTab(): Promise<void> {
     await this.locators.videoTab.click();
   }
 
@@ -39,7 +39,7 @@ export class CourseLearnPage extends BasePage {
     await this.locators.videoLink.click();
   }
 
-  async openHomeworkTab(): Promise<void> {
+  async goToHomeworkTab(): Promise<void> {
     await this.locators.homeworkTab.click();
   }
 
@@ -65,7 +65,7 @@ export class CourseLearnPage extends BasePage {
     return id;
   }
 
-  async openExerciseTab(): Promise<void> {
+  async goToExerciseTab(): Promise<void> {
     await this.locators.exerciseTab.click();
   }
 
@@ -78,7 +78,7 @@ export class CourseLearnPage extends BasePage {
   }
 
   async completeQuiz(correctAnswers: number[]): Promise<void> {
-    await this.openExerciseTab();
+    await this.goToExerciseTab();
 
     const cards = this.locators.quizCard;
     await expect(cards).toHaveCount(correctAnswers.length);

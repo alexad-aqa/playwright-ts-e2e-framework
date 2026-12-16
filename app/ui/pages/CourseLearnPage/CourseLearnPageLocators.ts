@@ -1,4 +1,5 @@
-import type { Locator, Page } from '@playwright/test';
+import type { Locator } from '@playwright/test';
+import { BaseLocators } from '../BaseLocators';
 
 const TEXT = {
   notesReadBadge: '✓ Конспект прочитано',
@@ -10,7 +11,7 @@ const TEXT = {
   homeworkAcceptedBadge: '✓ Домашнє завдання зараховано',
 };
 
-export class CourseLearnPageLocators {
+export class CourseLearnPageLocators extends BaseLocators {
   readonly chapterNavigationList: Locator;
   readonly chapterNavigationListItem: Locator;
   readonly chapterTitle: Locator;
@@ -36,31 +37,32 @@ export class CourseLearnPageLocators {
   readonly exerciseResultFeedback: Locator;
   readonly nextChapterLink: Locator;
 
-  constructor(private readonly page: Page) {
-    this.chapterNavigationList = page.locator('aside.chapter-nav').getByRole('link');
-    this.chapterNavigationListItem = page.getByTestId('learn-chapter-link');
-    this.chapterTitle = page.getByTestId('learn-chapter-title');
-    this.notesTab = page.getByTestId('lesson-tab-notes');
-    this.notesReadToggleButton = page.getByTestId('lesson-read-toggle');
-    this.notesReadBadge = page.getByTestId('lesson-read-status');
-    this.videoTab = page.getByTestId('lesson-tab-video');
-    this.videoLink = page.getByTestId('lesson-video-link');
-    this.homeworkTab = page.getByTestId('lesson-tab-homework');
-    this.homeworkInput = page.getByTestId('lesson-homework-input');
-    this.homeworkSubmitButton = page.getByTestId('lesson-homework-submit');
-    this.homeworkSavedIndicator = page.getByTestId('form-success');
-    this.homeworkStatusBox = page.getByTestId('lesson-submission');
-    this.homeworkAcceptedBadge = page.getByTestId('lesson-homework-accepted');
-    this.exerciseTab = page.getByTestId('lesson-tab-exercises');
-    this.exerciseCard = page.getByTestId('exercise-card');
-    this.quizCard = this.exerciseCard.filter({ has: page.getByTestId('exercise-option') });
-    this.codeCard = this.exerciseCard.filter({ has: page.getByTestId('exercise-code') });
-    this.exerciseTitle = page.getByTestId('exercise-title');
-    this.exerciseAnswerOption = page.getByTestId('exercise-option');
-    this.exerciseSubmitAnswerButton = page.getByTestId('exercise-check');
-    this.exercisePassedBadge = page.getByTestId('exercise-passed');
-    this.exerciseResultFeedback = page.getByTestId('exercise-result');
-    this.nextChapterLink = page.getByTestId('learn-next-chapter');
+  constructor(root: Locator) {
+    super(root);
+    this.chapterNavigationList = this.root.locator('aside.chapter-nav').getByRole('link');
+    this.chapterNavigationListItem = this.root.getByTestId('learn-chapter-link');
+    this.chapterTitle = this.root.getByTestId('learn-chapter-title');
+    this.notesTab = this.root.getByTestId('lesson-tab-notes');
+    this.notesReadToggleButton = this.root.getByTestId('lesson-read-toggle');
+    this.notesReadBadge = this.root.getByTestId('lesson-read-status');
+    this.videoTab = this.root.getByTestId('lesson-tab-video');
+    this.videoLink = this.root.getByTestId('lesson-video-link');
+    this.homeworkTab = this.root.getByTestId('lesson-tab-homework');
+    this.homeworkInput = this.root.getByTestId('lesson-homework-input');
+    this.homeworkSubmitButton = this.root.getByTestId('lesson-homework-submit');
+    this.homeworkSavedIndicator = this.root.getByTestId('form-success');
+    this.homeworkStatusBox = this.root.getByTestId('lesson-submission');
+    this.homeworkAcceptedBadge = this.root.getByTestId('lesson-homework-accepted');
+    this.exerciseTab = this.root.getByTestId('lesson-tab-exercises');
+    this.exerciseCard = this.root.getByTestId('exercise-card');
+    this.exerciseTitle = this.root.getByTestId('exercise-title');
+    this.exerciseAnswerOption = this.root.getByTestId('exercise-option');
+    this.exerciseSubmitAnswerButton = this.root.getByTestId('exercise-check');
+    this.exercisePassedBadge = this.root.getByTestId('exercise-passed');
+    this.exerciseResultFeedback = this.root.getByTestId('exercise-result');
+    this.nextChapterLink = this.root.getByTestId('learn-next-chapter');
+    this.quizCard = this.exerciseCard.filter({ has: root.page().getByTestId('exercise-option') });
+    this.codeCard = this.exerciseCard.filter({ has: root.page().getByTestId('exercise-code') });
   }
 
   chapterByTitle(title: string): Locator {
@@ -81,7 +83,8 @@ export class CourseLearnPageLocators {
 
   homeworkReviewStatus(status: keyof typeof TEXT.homeworkReviewStatusBox): Locator {
     return this.homeworkStatusBox.filter({
-      has: this.page
+      has: this.root
+        .page()
         .getByTestId('lesson-submission-status')
         .filter({ hasText: TEXT.homeworkReviewStatusBox[status] }),
     });
