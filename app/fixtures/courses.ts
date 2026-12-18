@@ -1,26 +1,24 @@
-import { ChaptersController, type ChapterPayload } from '@api/controllers/ChaptersController.js';
-import { CoursesController, type CoursePayload } from '@api/controllers/CoursesController.js';
+import type { ChapterPayload } from '@api/controllers/ChaptersController.js';
+import type { CoursePayload } from '@api/controllers/CoursesController.js';
+import type { CodePayload, QuizPayload } from '@api/controllers/ExercisesController.js';
+import type { ReviewPayload } from '@api/controllers/ReviewsController.js';
+import { test as authTest } from '@fixtures/auth.js';
 import {
-  ExercisesController,
-  type CodePayload,
-  type QuizPayload,
-} from '@api/controllers/ExercisesController.js';
-import { ReviewsController, type ReviewPayload } from '@api/controllers/ReviewsController.js';
-import { buildChapter, buildChapterUpdate } from '@data/chapterData.js';
-import { buildCourse } from '@data/courseData.js';
-import { buildCodeExercise, buildQuizExercise } from '@data/exerciseData.js';
-import { test as authTest, expect } from '@fixtures/auth.js';
-
-type CreatedCourse = { id: string; title: string } & Record<string, unknown>;
-type CreatedChapter = { id: string; title: string } & Record<string, unknown>;
-type CreatedExercise = { id: string } & Record<string, unknown>;
-type CreatedQuizExercise = CreatedExercise & { options: string[]; correctAnswer: number };
+  createChapter,
+  publishChapterWithQuiz,
+  updateChapter,
+  type CreatedChapter,
+} from '@helpers/chapter.helper';
+import { createCourse, deleteCourse, type CreatedCourse } from '@helpers/course.helper';
+import {
+  createCodeExercise,
+  createQuizExercise,
+  type CreatedExercise,
+  type CreatedQuizExercise,
+} from '@helpers/exercise.helper';
+import { reviewHomework } from '@helpers/review.helper';
 
 type CoursesFixtures = {
-  adminCourses: CoursesController;
-  adminChapters: ChaptersController;
-  adminExercises: ExercisesController;
-  adminReviews: ReviewsController;
   createCourse: (overrides?: Partial<CoursePayload>) => Promise<CreatedCourse>;
   createChapter: (courseId: string, overrides?: Partial<ChapterPayload>) => Promise<CreatedChapter>;
   updateChapter: (
@@ -46,102 +44,51 @@ type CoursesFixtures = {
 };
 
 export const test = authTest.extend<CoursesFixtures>({
-  adminCourses: async ({ adminRequest }, use) => {
-    await use(new CoursesController(adminRequest));
-  },
-
-  adminChapters: async ({ adminRequest }, use) => {
-    await use(new ChaptersController(adminRequest));
-  },
-
-  adminExercises: async ({ adminRequest }, use) => {
-    await use(new ExercisesController(adminRequest));
-  },
-
-  adminReviews: async ({ adminRequest }, use) => {
-    await use(new ReviewsController(adminRequest));
-  },
-
-  createCourse: async ({ adminCourses }, use) => {
+  createCourse: async ({ adminLogin }, use) => {
     const createdIds: string[] = [];
 
     await use(async (overrides) => {
-      const payload = buildCourse(overrides);
-      const response = await adminCourses.createCourse(payload);
-      await expect(response).toBeOK();
-      const course = { ...((await response.json()) as { id: string }), title: payload.title };
+      const course = await createCourse(adminLogin, overrides);
       createdIds.push(course.id);
       return course;
     });
 
     for (const id of createdIds) {
-      const response = await adminCourses.deleteCourse(id);
-      await expect(response, `cleanup: delete course ${id}`).toBeOK();
+      await deleteCourse(adminLogin, id);
     }
   },
 
-  createChapter: async ({ adminChapters }, use) => {
-    await use(async (courseId, overrides) => {
-      const payload = buildChapter(overrides);
-      const response = await adminChapters.createChapter(courseId, payload);
-      await expect(response).toBeOK();
-      const created = (await response.json()) as { id: string };
-      return { ...created, title: payload.title };
-    });
+  createChapter: async ({ adminLogin }, use) => {
+    await use(async (courseId, overrides) => createChapter(adminLogin, courseId, overrides));
   },
 
-  updateChapter: async ({ adminChapters }, use) => {
-    await use(async (courseId, chapterId, overrides) => {
-      const response = await adminChapters.updateChapter(
-        courseId,
-        chapterId,
-        buildChapterUpdate(overrides),
-      );
-      await expect(response).toBeOK();
-      return (await response.json()) as CreatedChapter;
-    });
+  updateChapter: async ({ adminLogin }, use) => {
+    await use(async (courseId, chapterId, overrides) =>
+      updateChapter(adminLogin, courseId, chapterId, overrides),
+    );
   },
 
-  createQuizExercise: async ({ adminExercises }, use) => {
-    await use(async (courseId, chapterId, overrides) => {
-      const payload = buildQuizExercise(overrides);
-      const response = await adminExercises.createExercise(courseId, chapterId, payload);
-      await expect(response).toBeOK();
-      const created = (await response.json()) as CreatedExercise;
-      return { ...created, options: payload.options, correctAnswer: payload.answer };
-    });
+  createQuizExercise: async ({ adminLogin }, use) => {
+    await use(async (courseId, chapterId, overrides) =>
+      createQuizExercise(adminLogin, courseId, chapterId, overrides),
+    );
   },
 
-  createCodeExercise: async ({ adminExercises }, use) => {
-    await use(async (courseId, chapterId, overrides) => {
-      const response = await adminExercises.createExercise(
-        courseId,
-        chapterId,
-        buildCodeExercise(overrides),
-      );
-      await expect(response).toBeOK();
-      return (await response.json()) as CreatedExercise;
-    });
+  createCodeExercise: async ({ adminLogin }, use) => {
+    await use(async (courseId, chapterId, overrides) =>
+      createCodeExercise(adminLogin, courseId, chapterId, overrides),
+    );
   },
 
-  publishChapterWithQuiz: async ({ createChapter, updateChapter, createQuizExercise }, use) => {
-    await use(async (courseId, quizCount = 1) => {
-      const chapter = await createChapter(courseId);
-      await updateChapter(courseId, chapter.id, { title: chapter.title, published: true });
-
-      const quizzes: CreatedQuizExercise[] = [];
-      for (let i = 0; i < quizCount; i++) {
-        quizzes.push(await createQuizExercise(courseId, chapter.id));
-      }
-
-      return { ...chapter, quizzes };
-    });
+  publishChapterWithQuiz: async ({ adminLogin }, use) => {
+    await use(async (courseId, quizCount) =>
+      publishChapterWithQuiz(adminLogin, courseId, quizCount),
+    );
   },
 
-  reviewHomework: async ({ adminReviews }, use) => {
+  reviewHomework: async ({ adminLogin }, use) => {
     await use(async (courseId, homeworkId, review) => {
-      const response = await adminReviews.reviewHomework(courseId, homeworkId, review);
-      await expect(response).toBeOK();
+      await reviewHomework(adminLogin, courseId, homeworkId, review);
     });
   },
 });

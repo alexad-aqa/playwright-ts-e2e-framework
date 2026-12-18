@@ -1,8 +1,8 @@
-import { test, expect } from '@fixtures/index.js';
+import { test, expect } from '@fixtures/index';
 
-test.describe("Student's Course Completion", () => {
+test.describe("TC-001: Student's Course Completion", () => {
   test(
-    'TC-001: Admin publishes Course → Student completes Course → Admin reviews HW → Course is 100% complete',
+    'Admin publishes Course → Student completes Course → Admin approves HW → Course is 100% complete',
     { tag: ['@e2e', '@regression', '@smoke'] },
     async ({
       courseProgramPage,
@@ -12,6 +12,11 @@ test.describe("Student's Course Completion", () => {
       publishChapterWithQuiz,
       reviewHomework,
     }) => {
+      //       test('admin opens the course', async ({ pageAs, createCourse }) => {
+      //   const adminPage = await pageAs('admin');
+      //   const programPage = new CourseProgramPage(adminPage);
+      //   await programPage.openCourseProgram(course.id);
+      // });
       const { course, firstChapter } =
         await test.step('Admin publishes Course with 1 Chapter with Notes|Video|HW|Quiz (API)', async () => {
           const course = await createCourse({ published: true });

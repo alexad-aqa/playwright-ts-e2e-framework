@@ -1,5 +1,5 @@
-import { UserController } from '@api/controllers/UserController.js';
-import type { Role } from '@data/testUsersData.js';
+import type { Credentials } from '@api/controllers/UserController.js';
+import { AUTH_FILES, type Role } from '@data/defaultUsersData.js';
 import {
   test as base,
   expect,
@@ -7,22 +7,29 @@ import {
   type BrowserContext,
   type Page,
 } from '@playwright/test';
+import { deleteStudent, loginAs, signUpStudent } from '@helpers/user.helper';
 
 type AuthFixtures = {
-  pageAs: (role: Role) => Promise<Page>;
-  adminRequest: APIRequestContext;
-  studentRequest: APIRequestContext;
+  pageAs: (user: Role | Credentials) => Promise<Page>;
+  adminLogin: APIRequestContext;
+  defaultStudentLogin: APIRequestContext;
+  newStudentSignUp: Awaited<ReturnType<typeof signUpStudent>>;
+  newStudentLogin: APIRequestContext;
 };
 
 export const test = base.extend<AuthFixtures>({
   pageAs: async ({ browser, baseURL }, use) => {
     const contexts: BrowserContext[] = [];
 
-    await use(async (role) => {
-      const context = await browser.newContext({ baseURL });
+    await use(async (user) => {
+      const isDefaultUser = typeof user === 'string';
+      const context = await browser.newContext({
+        baseURL,
+        storageState: isDefaultUser ? AUTH_FILES[user] : undefined,
+      });
       contexts.push(context);
 
-      await new UserController(context.request).loginAs(role);
+      if (!isDefaultUser) await loginAs(context.request, user);
       return context.newPage();
     });
 
@@ -31,16 +38,37 @@ export const test = base.extend<AuthFixtures>({
     }
   },
 
-  adminRequest: async ({ playwright, baseURL }, use) => {
-    const request = await playwright.request.newContext({ baseURL });
-    await new UserController(request).loginAs('admin');
+  adminLogin: async ({ playwright, baseURL }, use) => {
+    const request = await playwright.request.newContext({
+      baseURL,
+      storageState: AUTH_FILES.admin,
+    });
     await use(request);
     await request.dispose();
   },
 
-  studentRequest: async ({ playwright, baseURL }, use) => {
+  defaultStudentLogin: async ({ playwright, baseURL }, use) => {
+    const request = await playwright.request.newContext({
+      baseURL,
+      storageState: AUTH_FILES.defaultStudent,
+    });
+    await use(request);
+    await request.dispose();
+  },
+
+  newStudentSignUp: async ({ playwright, baseURL, adminLogin }, use) => {
     const request = await playwright.request.newContext({ baseURL });
-    await new UserController(request).loginAs('student');
+    const student = await signUpStudent(request);
+    await request.dispose();
+
+    await use(student);
+
+    await deleteStudent(adminLogin, student.id);
+  },
+
+  newStudentLogin: async ({ playwright, baseURL, newStudentSignUp }, use) => {
+    const request = await playwright.request.newContext({ baseURL });
+    await loginAs(request, newStudentSignUp);
     await use(request);
     await request.dispose();
   },

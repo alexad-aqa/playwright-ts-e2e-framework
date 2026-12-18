@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { HeaderComponent } from '@ui/components/HeaderComponent';
+import { HeaderComponent } from '@ui/components/HeaderComponent/HeaderComponent';
 
 export abstract class BasePage {
   protected readonly page: Page;
@@ -7,7 +7,7 @@ export abstract class BasePage {
 
   constructor(page: Page) {
     this.page = page;
-    this.header = new HeaderComponent(page);
+    this.header = new HeaderComponent(page.getByTestId('nav-main'));
   }
 
   async reloadPage(): Promise<void> {

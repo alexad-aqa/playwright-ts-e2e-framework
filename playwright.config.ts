@@ -31,8 +31,8 @@ export default defineConfig({
     /* Base URL to use in actions like `await page.goto('')`. */
     baseURL: process.env.BASE_URL,
 
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+    /* Keep the trace of failed tests only. See https://playwright.dev/docs/trace-viewer */
+    trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
   // Only start the app ourselves for ENV=webserver (and CI). ENV=local expects `npm run dev` on :3000.
@@ -52,8 +52,13 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
+      name: 'setup',
+      testMatch: /auth\.setup\.ts/,
+    },
+    {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
+      dependencies: ['setup'],
     },
 
     // {
