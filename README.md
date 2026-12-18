@@ -40,13 +40,22 @@ npx playwright codegen http://127.0.0.1:3106/courses
 
 ```bash
 # Single file
-ENV=webserver npx playwright test tests/example.spec.ts
+ENV=webserver npx playwright test tests/<test-case.spec.ts>
 
 # Headed mode
 ENV=webserver npx playwright test --headed
 
 # UI mode
 ENV=webserver npx playwright test --ui
+
+# Number of Workers
+ENV=webserver npx playwright test --workers=1
+
+# Last Failed
+npx playwright test --last-failed
+
+# Open a trace
+npx playwright show-trace <trace.zip>
 ```
 
 ### Tags

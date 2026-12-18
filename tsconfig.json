@@ -20,7 +20,8 @@
       "@config/*": ["./app/config/*"],
       "@data/*": ["./app/data/*"],
       "@fixtures/*": ["./app/fixtures/*"],
-      "@ui/*": ["./app/ui/*"]
+      "@ui/*": ["./app/ui/*"],
+      "@helpers/*": ["./app/helpers/*"]
     }
   },
   "exclude": ["node_modules"]
