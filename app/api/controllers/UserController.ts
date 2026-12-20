@@ -1,5 +1,5 @@
-import { API_ENDPOINTS } from '@api/endpoints.js';
-import { getRequiredEnv } from '@config/env.js';
+import { API_ENDPOINTS } from '@api/endpoints';
+import { getRequiredEnv } from '@config/env';
 import { type APIRequestContext } from '@playwright/test';
 
 export type Credentials = { email: string; password: string };

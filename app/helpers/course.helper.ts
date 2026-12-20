@@ -1,5 +1,5 @@
 import { CoursesController, type CoursePayload } from '@api/controllers/CoursesController';
-import { buildCourse } from '@data/courseData';
+import { buildCourse } from '@data/course.data';
 import { expect, type APIRequestContext } from '@playwright/test';
 
 export type CreatedCourse = { id: string; title: string } & Record<string, unknown>;

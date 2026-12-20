@@ -1,5 +1,5 @@
 import { test } from '@fixtures/index';
-import { loginTestData } from '@data/loginData';
+import { loginTestData } from '@data/login.data';
 
 test.describe('TC-002: Login (DDT)', () => {
   for (const { id, description, formInfo, verify } of loginTestData) {

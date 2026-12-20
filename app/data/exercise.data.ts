@@ -3,7 +3,7 @@ import type {
   BaseExercisePayload,
   CodePayload,
   QuizPayload,
-} from '@api/controllers/ExercisesController.js';
+} from '@api/controllers/ExercisesController';
 
 const buildBase = (): BaseExercisePayload => ({
   title: `${faker.word.words(2)} ${faker.string.alphanumeric(5)}`,

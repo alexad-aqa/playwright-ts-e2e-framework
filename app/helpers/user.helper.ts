@@ -1,6 +1,6 @@
 import { UserController, type Credentials } from '@api/controllers/UserController';
-import { DEFAULT_USERS, type Role } from '@data/defaultUsersData';
-import { newUserData } from '@data/newUsersData';
+import { DEFAULT_USERS, type Role } from '@data/default-users.data';
+import { newUserData } from '@data/new-users.data';
 import { expect, type APIRequestContext, type APIResponse } from '@playwright/test';
 
 export async function loginAs(request: APIRequestContext, user: Role | Credentials) {
@@ -17,17 +17,17 @@ export async function signUpStudent(request: APIRequestContext, data = newUserDa
   return { ...data, id: user.id };
 }
 
-export async function deleteStudent(adminRequest: APIRequestContext, userId: string) {
+export async function deleteStudentById(adminRequest: APIRequestContext, userId: string) {
   const response = await new UserController(adminRequest).deleteUser(userId);
   await expect(response).toBeOK();
 }
 
 /** Cleans up after a sign-up attempt. Does nothing if no account was created. */
-export async function deleteCreatedStudent(
+export async function deleteStudentIfSignedUp(
   adminRequest: APIRequestContext,
   signUpResponse: APIResponse,
 ) {
   if (!signUpResponse.ok()) return;
   const { user } = (await signUpResponse.json()) as { user: { id: string } };
-  await deleteStudent(adminRequest, user.id);
+  await deleteStudentById(adminRequest, user.id);
 }

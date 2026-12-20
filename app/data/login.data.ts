@@ -1,4 +1,4 @@
-import { DEFAULT_USERS } from '@data/defaultUsersData';
+import { DEFAULT_USERS } from '@data/default-users.data';
 import { faker } from '@faker-js/faker';
 import { expect } from '@playwright/test';
 import type { LoginPage } from '@ui/pages/LoginPage/LoginPage';

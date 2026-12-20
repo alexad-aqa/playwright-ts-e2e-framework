@@ -1,5 +1,5 @@
 import { getRequiredEnv } from '@config/env';
-import { AUTH_FILES, type Role } from '@data/defaultUsersData';
+import { AUTH_FILES, type Role } from '@data/default-users.data';
 import { loginAs } from '@helpers/user.helper';
 import { expect, test as setup } from '@playwright/test';
 

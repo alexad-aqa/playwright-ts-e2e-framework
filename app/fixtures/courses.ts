@@ -1,8 +1,8 @@
-import type { ChapterPayload } from '@api/controllers/ChaptersController.js';
-import type { CoursePayload } from '@api/controllers/CoursesController.js';
-import type { CodePayload, QuizPayload } from '@api/controllers/ExercisesController.js';
-import type { ReviewPayload } from '@api/controllers/ReviewsController.js';
-import { test as authTest } from '@fixtures/auth.js';
+import type { ChapterPayload } from '@api/controllers/ChaptersController';
+import type { CoursePayload } from '@api/controllers/CoursesController';
+import type { CodePayload, QuizPayload } from '@api/controllers/ExercisesController';
+import type { ReviewPayload } from '@api/controllers/ReviewsController';
+import { test as authTest } from '@fixtures/auth';
 import {
   createChapter,
   publishChapterWithQuiz,

@@ -16,7 +16,7 @@ Checked against the code on 2026-12-18. An unchecked box means not done or only 
 - [x] Фікстури: `app/fixtures/` (auth, courses, enrollment, pages)
 - [x] Налаштований `playwright.config.ts`
 - [x] PageObject для сторінок і модальних вікон, мінімум 5: `CourseProgramPage`, `CourseLearnPage`, `DashboardPage`, `LoginPage`, `SignUpPage` (not used by a test yet). Components: `HeaderComponent`, `CourseCardComponent`
-- [x] Цикли та `if`: loops in `completeQuiz`, fixtures and helpers; `if` in `app/config/env.ts` and `deleteCreatedStudent`
+- [x] Цикли та `if`: loops in `completeQuiz`, fixtures and helpers; `if` in `app/config/env.ts` and `deleteStudentIfSignedUp`
 - [x] DDT (параметризація), мінімум в одному тесті: `tests/ui/login.spec.ts` (8 cases), `tests/api/sign-up.spec.ts` (6 cases)
 - [x] Перевірка network request: `submitHomework()` waits for the homework `POST` and checks the response
 - [x] GitHub Actions workflow is configured
@@ -53,6 +53,5 @@ Checked against the code on 2026-12-18. An unchecked box means not done or only 
 
 ## Next steps
 
-1. Add a `userController` fixture so the sign-up spec needs no `new`.
-2. Decide on one `expect` rule.
-3. Add a console error check as a fixture. (maybe, not sure)
+1. Decide on one `expect` rule.
+2. Add a console error check as a fixture. (maybe, not sure)
