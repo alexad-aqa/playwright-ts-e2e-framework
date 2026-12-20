@@ -9,12 +9,12 @@
 | **Priority**  | High                                         |
 | **Who**       | Administrator and Student                    |
 | **Automated** | Yes, all steps                               |
-| **Spec**      | `tests/e2e/student-completes-course.spec.ts` |
+| **Spec**      | `tests/e2e/student-completes-course.e2e.spec.ts` |
 
 ## Before the test
 
-- There is an administrator account and a student account.
-- No course needs to exist. The test creates a new one every time.
+- There is an administrator account.
+- No course or student needs to exist. The test creates new ones every time.
 
 ## Steps
 
@@ -100,8 +100,8 @@ Technical details for developers and testers.
 
 - **Tags:** `@e2e` `@regression` `@smoke`.
 - **Run:** `npx playwright test student-completes-course`.
-- **Roles:** the administrator works through the API only (steps 1, 3 and 7). The student works in the browser, in a separate context from `pageAs('student')`.
-- **Accounts:** credentials come from `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `STUDENT_EMAIL` and `STUDENT_PASSWORD`.
+- **Roles:** the administrator works through the API only (steps 1, 3 and 7). The student is signed up for each run and works in the browser (the `studentPage` fixture).
+- **Accounts:** admin credentials come from `ADMIN_EMAIL` and `ADMIN_PASSWORD`. The new student is deleted after the test.
 - **Fixtures:** `createCourse`, `publishChapterWithQuiz`, `reviewHomework`.
 - **Page objects:** `CourseProgramPage`, `CourseLearnPage` (with `CourseLearnPageSteps`) and `DashboardPage`, provided as fixtures that share one student page.
 - **Test data:** generated with faker on each run, except the video URL and which quiz option is correct (the first), which are fixed.

@@ -36,6 +36,8 @@ npx playwright codegen http://127.0.0.1:3106/courses
 | `npx playwright test`               | `.env.local` (default) | Start it manually first at http://localhost:3000 |
 | `ENV=webserver npx playwright test` | `.env.webserver`       | Started automatically at http://127.0.0.1:3106   |
 
+The DB test (`tests/db`) reads the app's database. On a local app, set `DATABASE_PATH` in `.env.local` to the absolute path of that file, for example `/path/to/dojo.lms.lite/data/dojo.sqlite`. With `ENV=webserver` it is set automatically.
+
 ### Useful options
 
 ```bash
