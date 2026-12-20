@@ -1,5 +1,5 @@
 import { faker } from '@faker-js/faker';
-import type { ChapterPayload, ChapterUpdatePayload } from '@api/controllers/ChaptersController.js';
+import type { ChapterPayload, ChapterUpdatePayload } from '@api/controllers/ChaptersController';
 
 export const buildChapterUpdate = (
   overrides: Partial<ChapterPayload> = {},

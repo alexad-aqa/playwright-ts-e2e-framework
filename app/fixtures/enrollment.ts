@@ -1,4 +1,4 @@
-import { test as authTest } from '@fixtures/auth.js';
+import { test as authTest } from '@fixtures/auth';
 import { enrollIntoCourse } from '@helpers/enrollment.helper';
 import type { APIRequestContext } from '@playwright/test';
 

@@ -1,6 +1,6 @@
 import { API_ERRORS } from '@api/errorMessages';
-import { DEFAULT_USERS } from '@data/defaultUsersData';
-import { newUserData } from '@data/newUsersData';
+import { DEFAULT_USERS } from '@data/default-users.data';
+import { newUserData } from '@data/new-users.data';
 import { expect, type APIResponse } from '@playwright/test';
 
 export type SignUpTestCase = {

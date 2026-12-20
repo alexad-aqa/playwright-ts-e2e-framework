@@ -1,10 +1,17 @@
 import { defineConfig, devices } from '@playwright/test';
 import dotenv from 'dotenv';
+import { mkdirSync, rmSync } from 'fs';
 import path from 'path';
 
 // Load .env.<ENV> (e.g. ENV=webserver npx playwright test). Defaults to local.
 
 dotenv.config({ path: path.resolve(import.meta.dirname, `.env.${process.env.ENV ?? 'local'}`) });
+if (process.env.ENV === 'webserver' && !process.env.DATABASE_PATH) {
+  const file = path.resolve(import.meta.dirname, '.tmp/test.sqlite');
+  mkdirSync(path.dirname(file), { recursive: true });
+  for (const suffix of ['', '-wal', '-shm']) rmSync(file + suffix, { force: true });
+  process.env.DATABASE_PATH = file;
+}
 
 /**
  * See https://playwright.dev/docs/test-configuration.

@@ -1,4 +1,4 @@
-import { buildHomeworkText } from '@data/homeworkData';
+import { buildHomeworkText } from '@data/homework.data';
 import type { CourseLearnPage } from './CourseLearnPage';
 
 export class CourseLearnPageSteps {

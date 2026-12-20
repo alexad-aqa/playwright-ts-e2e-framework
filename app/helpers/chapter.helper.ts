@@ -1,5 +1,5 @@
 import { ChaptersController, type ChapterPayload } from '@api/controllers/ChaptersController';
-import { buildChapter, buildChapterUpdate } from '@data/chapterData';
+import { buildChapter, buildChapterUpdate } from '@data/chapter.data';
 import { createQuizExercise, type CreatedQuizExercise } from '@helpers/exercise.helper';
 import { expect, type APIRequestContext } from '@playwright/test';
 

@@ -21,7 +21,8 @@
       "@data/*": ["./app/data/*"],
       "@fixtures/*": ["./app/fixtures/*"],
       "@ui/*": ["./app/ui/*"],
-      "@helpers/*": ["./app/helpers/*"]
+      "@helpers/*": ["./app/helpers/*"],
+      "@db/*": ["./app/db/*"]
     }
   },
   "exclude": ["node_modules"]

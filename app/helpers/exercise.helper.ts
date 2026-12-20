@@ -3,7 +3,7 @@ import {
   type CodePayload,
   type QuizPayload,
 } from '@api/controllers/ExercisesController';
-import { buildCodeExercise, buildQuizExercise } from '@data/exerciseData';
+import { buildCodeExercise, buildQuizExercise } from '@data/exercise.data';
 import { expect, type APIRequestContext } from '@playwright/test';
 
 export type CreatedExercise = { id: string } & Record<string, unknown>;

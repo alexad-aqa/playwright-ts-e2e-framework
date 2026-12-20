@@ -1,4 +1,4 @@
-import { getRequiredEnv } from '@config/env.js';
+import { getRequiredEnv } from '@config/env';
 
 export type Role = 'admin' | 'defaultStudent';
 

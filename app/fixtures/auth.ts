@@ -1,5 +1,5 @@
-import type { Credentials } from '@api/controllers/UserController.js';
-import { AUTH_FILES, type Role } from '@data/defaultUsersData.js';
+import type { Credentials } from '@api/controllers/UserController';
+import { AUTH_FILES, type Role } from '@data/default-users.data';
 import {
   test as base,
   expect,
@@ -7,7 +7,7 @@ import {
   type BrowserContext,
   type Page,
 } from '@playwright/test';
-import { deleteStudent, loginAs, signUpStudent } from '@helpers/user.helper';
+import { deleteStudentById, loginAs, signUpStudent } from '@helpers/user.helper';
 
 type AuthFixtures = {
   pageAs: (user: Role | Credentials) => Promise<Page>;
@@ -63,7 +63,7 @@ export const test = base.extend<AuthFixtures>({
 
     await use(student);
 
-    await deleteStudent(adminLogin, student.id);
+    await deleteStudentById(adminLogin, student.id);
   },
 
   newStudentLogin: async ({ playwright, baseURL, newStudentSignUp }, use) => {
