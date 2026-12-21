@@ -25,6 +25,6 @@ Sign up, log in, roles, courses, chapters, enrollment, quizzes, JavaScript exerc
 
 ## Deliverables
 
-- Test cases in `docs/testing/test-cases/`.
+- Test cases in `docs/testing/test-cases/`. They are written as Markdown for demonstration. In a real project they would live in a test management system such as TestRail, and each automated test would reference its case id there.
 - Automated tests in `tests/`.
 - The HTML report from each run.

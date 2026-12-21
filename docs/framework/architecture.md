@@ -33,17 +33,33 @@ Specs import `test` from `@fixtures/index`, which merges the `auth`, `courses`, 
 
 ## Page objects
 
-A page object extends `BasePage`, which provides `header` and `reloadPage()`. It is split by role:
+A page object is a class that wraps one page, so selectors and UI details live in one place. When the UI changes, you fix one file, not every test.
 
-- `*Locators` holds the locators and the UI text they match.
-- The page class holds single actions, such as `fillEmail`.
-- `*Steps` combines actions into flows, such as `submitLoginForm`.
+A page object extends `BasePage`, which provides `header` and `reloadPage()`. It is split by role. Files for one page, using `LoginPage/`:
 
-Components extend `BaseComponent` and are scoped to a root locator.
+| File                  | Role                                              | Example                         |
+| --------------------- | ------------------------------------------------- | ------------------------------- |
+| `LoginPageLocators.ts` | Finds elements and holds UI texts, with no actions | `loginEmailInput`, `TEXT.errorAlert` |
+| `LoginPage.ts`        | Single actions and `open()`                       | `fillEmail`, `submit`           |
+| `LoginPageSteps.ts`   | Flows that combine actions                        | `submitLoginForm`               |
+
+A spec gets the page object through a fixture (`loginPage`). It calls `steps` for flows and `locators` for checks.
+
+Rules:
+
+- Page objects don't contain assertions. Checks stay in the spec or in `verify` functions.
+- Shared parts like the header are components built on `BaseComponent`, not copied into each page. A component is scoped to a root locator.
 
 ## API layer
 
 A controller sends one request and returns the raw response, so a test can check any status. A helper calls a controller, expects success and returns the data.
+
+Setup must fail at once if a request fails, but negative tests must be able to see any status. One layer cannot do both, so there are two:
+
+| Layer                                | Behaviour                                                       | Used for                                                                   |
+| ------------------------------------ | --------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Controller (`UserController.signUp`) | Sends one request and returns the raw response. Checks nothing. | Tests that check the response, such as the sign-up DDT                     |
+| Helper (`signUpStudent`)             | Calls the controller, expects success and returns the data.     | Fixtures and setup, such as `newStudentSignUp` and `tests/auth.setup.ts`   |
 
 ## Authentication
 
