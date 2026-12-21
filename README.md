@@ -1,5 +1,8 @@
 # playwright-ts-e2e-framework
 
+[![Playwright Tests](https://github.com/alexad-aqa/playwright-ts-e2e-framework/actions/workflows/playwright.yml/badge.svg?branch=main)](https://github.com/alexad-aqa/playwright-ts-e2e-framework/actions/workflows/playwright.yml)
+[![Test report](https://img.shields.io/badge/report-GitHub%20Pages-blue)](https://alexad-aqa.github.io/playwright-ts-e2e-framework/)
+
 End-to-end tests for [dojo.lms.lite](https://github.com/alexad-aqa/dojo.lms.lite), built with Playwright and TypeScript.
 
 ## Install
