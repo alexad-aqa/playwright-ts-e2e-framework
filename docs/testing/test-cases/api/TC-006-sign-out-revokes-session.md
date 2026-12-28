@@ -7,10 +7,12 @@
 | **ID**          | TC-006                                                                                                          |
 | **Type**        | API                                                                                                             |
 | **Priority**    | High                                                                                                            |
+| **Severity**    | -                                                                                                               |
+| **Automatable** | Yes                                                                                                             |
 | **Who**         | Student                                                                                                         |
-| **Status**      | Approved                                                                                                        |
-| **Automated**   | No                                                                                                              |
-| **Spec**        | -                                                                                                               |
+| **Status**      | Automated                                                                                                       |
+| **Automated**   | Yes                                                                                                             |
+| **Spec**        | `tests/api/sign-out.api.spec.ts`                                                                                |
 | **Requirement** | Coverage matrix, Login / Logout (the server deletes the session). `POST /api/auth/sign-out` "Відкликати сесію". |
 | **Risk**        | R5                                                                                                              |
 | **TMS ID**      | -                                                                                                               |
@@ -53,8 +55,8 @@ Technical details for developers and testers.
 - **Tags:** `@api` `@regression`.
 - **Run:** `ENV=webserver npx playwright test --grep "TC-006"`.
 - **Endpoints:** `POST /api/auth/sign-out` (`API_ENDPOINTS.auth.signOut`) and `GET /api/admin/courses`. The second one is not in `app/api/endpoints.ts` yet, so add it, for example `admin: { courses: '/api/admin/courses' }`.
-- **Data:** the student comes from `newUserData()`.
-- **Clean-up:** `deleteStudent` with the `adminLogin` fixture, in `try`/`finally`.
+- **Data and clean-up:** the `newStudentLogin` fixture (`app/fixtures/auth.ts`). It signs up and logs in a new student, and its `newStudentSignUp` dependency deletes the student through `adminLogin` after the test, also when a check fails. No `try`/`finally` in the spec.
+- **Step 3 cookie:** read the `dojo_session` value from the context before sign-out and send it explicitly in step 3. The sign-out response clears the cookie from the context, so reusing the context would give 401 without proving the server ended the session.
 - **Decision (steps 1 and 3):** the student's course list is not an API route (it only exists inside the `/dashboard` page), so the test uses the admin-only `GET /api/admin/courses`. It needs no data and no cleanup beyond the student. 403 means "logged in, not admin", 401 means "not logged in".
 - **Decision (step 4):** signing out with no session returns 200 and `{ ok: true }`, as the app code does (`logout(undefined)` does nothing). The test treats this as expected behaviour.
 - **Origin check:** non-GET requests are checked for `Origin`. Send the same origin the other API tests use.

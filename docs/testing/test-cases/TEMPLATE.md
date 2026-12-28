@@ -7,6 +7,8 @@
 | **ID**          | TC-000                                        |
 | **Type**        | UI / API / End-to-end / Database check        |
 | **Priority**    | High / Medium / Low                           |
+| **Severity**    | Critical / Major / Minor                      |
+| **Automatable** | Yes / No: why it cannot be automated          |
 | **Who**         | Student / Administrator / Visitor             |
 | **Status**      | Draft                                         |
 | **Automated**   | No                                            |

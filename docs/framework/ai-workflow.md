@@ -6,13 +6,15 @@ How new requirements become test cases and automated tests. The AI does the draf
 Stage 1: requirement → test cases
   requirement (human)
     → /plan-tests        test-planner drafts cases (design-test-case skill, Status: Draft)
-    → human review       edit the files in docs/testing/test-cases/
-    → /publish-tests     Status: Approved, coverage matrix updated
-    → TMS import         later (no TMS yet; the markdown files are the source)
+                         and suggests Severity, Priority and Automatable for each
+    → human review       check the cases and the suggestions, edit the files in docs/testing/test-cases/
+    → /publish-tests     shows the final list: to publish / left as Draft; changes nothing yet
+    → human confirms     yes → Status: Approved, coverage matrix updated
+    → TMS import         only the approved cases; later (no TMS yet, the markdown files are the source)
     → human review in the TMS
 
 Stage 2: test case → merged test
-  approved case (human picks it)
+  approved case (human selects it by priority; Automatable: No stays manual)
     → /automate-test     test-automator writes spec, data, page objects (write-autotest skill)
     → test-reviewer      mandatory, runs inside /automate-test (read-only); one fix round if changes are requested
     → human review       read the diff and the review verdict
@@ -72,7 +74,17 @@ Test results (the HTML report or a JSON report) carry the title and annotation, 
 
 ## Case status
 
-The **Status** row of the case: `Draft` → `Approved` → `Automated`. Only a human moves a case to `Approved`.
+The **Status** row of the case: `Draft` → `Approved` → `Automated`. Only a human moves a case to `Approved`, and only approved cases go to the TMS. Cases that are not approved stay `Draft`.
+
+The planner suggests three more rows, and the human decides them in the review:
+
+| Row             | Values                     | Suggested from                                 |
+| --------------- | -------------------------- | ---------------------------------------------- |
+| **Severity**    | `Critical / Major / Minor` | the risk's Impact: High, Medium, Low           |
+| **Priority**    | `High / Medium / Low`      | the risk's Priority                            |
+| **Automatable** | `Yes` or `No: <reason>`    | whether a test can check it; `No` stays manual |
+
+The human chooses which approved cases to automate, by priority. `/automate-test` refuses a case whose Automatable is `No`.
 
 ## Not done yet
 

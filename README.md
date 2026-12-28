@@ -100,16 +100,29 @@ Each task is split into three layers, and each layer has one job:
 | Agent   | `.claude/agents/`   | A role with a limited set of tools. It does the work and cannot go beyond its tools.     | `test-planner` writes only case files. `test-reviewer` is read-only. |
 | Skill   | `.claude/skills/`   | The reusable how-to: steps, patterns and checklists. Any agent or person can use it.     | `write-autotest`                                                     |
 
-A command hands the work to an agent, and the agent follows a skill:
+A command hands the work to an agent, and the agent follows a skill. The tasks are in workflow order:
 
 | Task               | Command                 | Agent                                  | Skill                                                           |
 | ------------------ | ----------------------- | -------------------------------------- | --------------------------------------------------------------- |
 | Plan cases         | `/plan-tests`           | `test-planner`                         | `design-test-case`                                              |
+| Approve cases      | `/publish-tests`        | none                                   | none                                                            |
 | Write a test       | `/automate-test`        | `test-automator`, then `test-reviewer` | `write-autotest`, `playwright-cli`                              |
 | Add framework code | inside `/automate-test` | `test-automator`                       | `create-page-object`, `create-api-controller`, `write-fixtures` |
 | Review             | `/review-tests`         | `test-reviewer`                        | `review-changes`                                                |
 | Run a test         | `/run-test`             | none                                   | `triage-failure`, for a failure                                 |
-| Approve cases      | `/publish-tests`        | none                                   | none                                                            |
+
+What the human does at each step:
+
+| Step               | Human action                                                                                            |
+| ------------------ | ------------------------------------------------------------------------------------------------------- |
+| Plan cases         | Gives the requirement. Reviews the cases and the suggested severity, priority and if it is automatable. |
+| Approve cases      | Checks the final list (to publish, left as Draft) and says yes. Only approved cases go to the TMS.      |
+| Write a test       | Selects approved cases by priority and creates a feature branch. Reviews the diff and the verdict.      |
+| Add framework code | Reviews the new page objects, controllers and fixtures.                                                 |
+| Review             | Re-runs it after editing the code. Decides which findings to fix.                                       |
+| Run a test         | Reads the result. For a failure, applies the proposed fix or files the bug.                             |
+| Commit, push, PR   | Commits, pushes and opens the pull request with the review checklist.                                   |
+| Merge              | Merges to `main` after CI is green and the review is approved.                                          |
 
 `/run-test` and `/publish-tests` have no agent on purpose. They run one command or edit a few table rows, which needs no restricted role.
 

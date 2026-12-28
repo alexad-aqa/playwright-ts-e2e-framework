@@ -2,14 +2,16 @@
 
 > This test follows a student through a whole course. The administrator publishes a course, the student signs up for it and works through both chapters, the administrator approves the homework, and the student sees the course as 100% complete.
 
-|               |                                                  |
-| ------------- | ------------------------------------------------ |
-| **ID**        | TC-001                                           |
-| **Type**      | End-to-end (a full user journey)                 |
-| **Priority**  | High                                             |
-| **Who**       | Administrator and Student                        |
-| **Automated** | Yes, all steps                                   |
-| **Spec**      | `tests/e2e/student-completes-course.e2e.spec.ts` |
+|                 |                                                  |
+| --------------- | ------------------------------------------------ |
+| **ID**          | TC-001                                           |
+| **Type**        | End-to-end (a full user journey)                 |
+| **Priority**    | High                                             |
+| **Severity**    | -                                                |
+| **Automatable** | Yes                                              |
+| **Who**         | Administrator and Student                        |
+| **Automated**   | Yes, all steps                                   |
+| **Spec**        | `tests/e2e/student-completes-course.e2e.spec.ts` |
 
 ## Before the test
 

@@ -2,14 +2,16 @@
 
 > A visitor creates an account with valid data. Invalid data and an already used email are rejected.
 
-|               |                                 |
-| ------------- | ------------------------------- |
-| **ID**        | TC-003                          |
-| **Type**      | API                             |
-| **Priority**  | High                            |
-| **Who**       | Visitor                         |
-| **Automated** | Yes, all cases                  |
-| **Spec**      | `tests/api/sign-up.api.spec.ts` |
+|                 |                                 |
+| --------------- | ------------------------------- |
+| **ID**          | TC-003                          |
+| **Type**        | API                             |
+| **Priority**    | High                            |
+| **Severity**    | -                               |
+| **Automatable** | Yes                             |
+| **Who**         | Visitor                         |
+| **Automated**   | Yes, all cases                  |
+| **Spec**        | `tests/api/sign-up.api.spec.ts` |
 
 ## Before the test
 

@@ -16,7 +16,7 @@ Checked against the code on 2026-12-20. An unchecked box means not done or only 
 - [x] Фікстури: `app/fixtures/` (auth, courses, enrollment, pages, db)
 - [x] Налаштований `playwright.config.ts`
 - [x] PageObject для сторінок і модальних вікон, мінімум 5: `CourseProgramPage`, `CourseLearnPage`, `DashboardPage`, `LoginPage`, `SignUpPage` (not used by a test yet). Components: `HeaderComponent`, `CourseCardComponent`
-- [x] Цикли та `if`: loops in `completeQuiz`, fixtures and helpers; `if` in `app/config/env.ts` and `deleteStudentIfSignedUp`
+- [x] Цикли та `if`: loops in `completeQuiz`, fixtures and helpers; `if` in `app/config/env.ts` and `deleteStudent`
 - [x] DDT (параметризація), мінімум в одному тесті: `tests/ui/login.ui.spec.ts` (8 cases), `tests/api/sign-up.api.spec.ts` (6 cases)
 - [x] Перевірка network request: `submitHomework()` waits for the homework `POST` and checks the response
 - [x] GitHub Actions workflow is configured
@@ -50,7 +50,7 @@ Checked against the code on 2026-12-20. An unchecked box means not done or only 
 ### expect
 
 - [ ] `expect` всередині тесту: the DDT specs (`login.ui.spec.ts`, `sign-up.api.spec.ts`) have none, because their checks are inside `verify` in the data files
-- [ ] the helpers (`loginAs`, `signUpStudent`, `deleteStudentById`) also use `expect` outside the test
+- [ ] the helpers (`loginAs`, `signUpStudent`, `deleteStudent`) also use `expect` outside the test
 
 ## Next steps
 
