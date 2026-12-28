@@ -1,6 +1,6 @@
 import { BaseComponent } from '../BaseComponent';
-import { CourseCardLocators } from './CourseCardComponentLocators';
+import { CourseCardComponentLocators } from './CourseCardComponentLocators';
 
 export class CourseCardComponent extends BaseComponent {
-  readonly locators = new CourseCardLocators(this.root);
+  readonly locators = new CourseCardComponentLocators(this.root);
 }

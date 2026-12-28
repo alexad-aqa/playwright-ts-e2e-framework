@@ -87,3 +87,30 @@ To open the report from your last local run:
 ```bash
 npx playwright show-report
 ```
+
+## AI workflow
+
+Claude Code drafts test cases and tests. A human approves at every gate: approving cases, reviewing code, committing, pushing and merging. The full flow, the case format and the list of files are in [docs/framework/ai-workflow.md](docs/framework/ai-workflow.md).
+
+Each task is split into three layers, and each layer has one job:
+
+| Layer   | Folder              | Job                                                                                      | Example                                                              |
+| ------- | ------------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Command | `.claude/commands/` | The entry point and the gate. Checks the preconditions, hands the work over, then stops. | `/automate-test TC-005`                                              |
+| Agent   | `.claude/agents/`   | A role with a limited set of tools. It does the work and cannot go beyond its tools.     | `test-planner` writes only case files. `test-reviewer` is read-only. |
+| Skill   | `.claude/skills/`   | The reusable how-to: steps, patterns and checklists. Any agent or person can use it.     | `write-autotest`                                                     |
+
+A command hands the work to an agent, and the agent follows a skill:
+
+| Task               | Command                 | Agent                                  | Skill                                                           |
+| ------------------ | ----------------------- | -------------------------------------- | --------------------------------------------------------------- |
+| Plan cases         | `/plan-tests`           | `test-planner`                         | `design-test-case`                                              |
+| Write a test       | `/automate-test`        | `test-automator`, then `test-reviewer` | `write-autotest`, `playwright-cli`                              |
+| Add framework code | inside `/automate-test` | `test-automator`                       | `create-page-object`, `create-api-controller`, `write-fixtures` |
+| Review             | `/review-tests`         | `test-reviewer`                        | `review-changes`                                                |
+| Run a test         | `/run-test`             | none                                   | `triage-failure`, for a failure                                 |
+| Approve cases      | `/publish-tests`        | none                                   | none                                                            |
+
+`/run-test` and `/publish-tests` have no agent on purpose. They run one command or edit a few table rows, which needs no restricted role.
+
+Three more things apply to every layer. `CLAUDE.md` holds the rules and the human gates, and it is the one place to change them. `.claude/rules/` holds the rules for one part of the code (`tests/ui`, `tests/api`, `app` and so on), and Claude Code applies them when it works on files in that part. `.claude/settings.json` denies `git commit`, `git push` and `git merge`, so the gates do not depend on the agents obeying.

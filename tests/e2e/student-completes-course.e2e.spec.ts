@@ -3,7 +3,10 @@ import { test, expect } from '@fixtures/index';
 test.describe("TC-001: Student's Course Completion", () => {
   test(
     'Admin publishes Course → Student completes Course → Admin approves HW → Course is 100% complete',
-    { tag: ['@e2e', '@regression', '@smoke'] },
+    {
+      tag: ['@e2e', '@regression', '@smoke'],
+      annotation: { type: 'testcase', description: 'TC-001' },
+    },
     async ({
       courseProgramPage,
       courseLearnPage,

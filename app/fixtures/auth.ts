@@ -7,7 +7,7 @@ import {
   type BrowserContext,
   type Page,
 } from '@playwright/test';
-import { deleteStudentById, loginAs, signUpStudent } from '@helpers/user.helper';
+import { deleteStudent, loginAs, signUpStudent } from '@helpers/user.helper';
 
 type AuthFixtures = {
   pageAs: (user: Role | Credentials) => Promise<Page>;
@@ -63,7 +63,7 @@ export const test = base.extend<AuthFixtures>({
 
     await use(student);
 
-    await deleteStudentById(adminLogin, student.id);
+    await deleteStudent(adminLogin, student.id);
   },
 
   newStudentLogin: async ({ playwright, baseURL, newStudentSignUp }, use) => {

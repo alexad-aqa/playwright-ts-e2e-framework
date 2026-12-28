@@ -13,7 +13,7 @@ Each area has sub-areas. A sub-area is **Covered** when the main cases are teste
 | Registration | Sign-up form in the UI                             | None     | -              | `SignUpPage` exists, no test yet            |
 | Login        | Valid and invalid credentials                      | Covered  | TC-002         | Form validation and server errors           |
 | Login        | Session after page reload                          | None     | -              |                                             |
-| Login        | Logout                                             | None     | -              | The server deletes the session              |
+| Login        | Logout                                             | None     | TC-005, TC-006 | Planned, not automated yet. The server deletes the session |
 | Login        | Dashboard protection for logged-out visitors       | None     | -              | Expected redirect to the login page         |
 | Login        | Attempt limit (20 per 15 minutes)                  | None     | -              | 429 «Забагато спроб»                        |
 | Roles        | Sign-up cannot set the admin role                  | Covered  | TC-004         |                                             |

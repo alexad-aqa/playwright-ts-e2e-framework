@@ -9,3 +9,7 @@ node_modules/
 .env*
 !.env.example
 /.tmp/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+# Personal Claude Code settings (shared ones are in .claude/settings.json)
+.claude/settings.local.json

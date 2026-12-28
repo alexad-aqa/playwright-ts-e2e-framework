@@ -13,4 +13,9 @@ export abstract class BasePage {
   async reloadPage(): Promise<void> {
     await this.page.reload();
   }
+
+  /** Path of the current URL, for `expect.poll` in specs. */
+  currentPath(): string {
+    return new URL(this.page.url()).pathname;
+  }
 }
