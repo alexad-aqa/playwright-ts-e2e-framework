@@ -8,7 +8,7 @@ The risks cover the whole `dojo.lms.lite` app, not only what is automated so far
 | R2  | Access      | A user sees course content, files or unpublished courses without enrollment                    | Medium     | High   | High     | -              |
 | R3  | Access      | A request from a foreign origin is accepted (only non-GET requests check `Origin`)             | Low        | High   | Medium   | -              |
 | R4  | Auth        | Sign up or login breaks, or passwords or roles are stored wrongly                              | Low        | High   | High     | TC-002, TC-003, TC-004 |
-| R5  | Auth        | The attempt limit (20 per 15 minutes), logout or session expiry (7 days) does not work         | Medium     | High   | High     | -              |
+| R5  | Auth        | The attempt limit (20 per 15 minutes), logout or session expiry (7 days) does not work         | Medium     | High   | High     | - (planned: TC-005, TC-006) |
 | R6  | Learning    | A student fakes a passed code exercise: the server trusts the `passed` flag sent by the browser | Medium     | Medium | Medium   | -              |
 | R7  | Learning    | Quiz grading, progress or completion percent is calculated wrongly                             | Medium     | High   | High     | TC-001         |
 | R8  | Code runner | Submitted code escapes the sandboxed iframe or never stops (5 second timeout)                  | Low        | High   | High     | -              |
