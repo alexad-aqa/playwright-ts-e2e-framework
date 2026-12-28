@@ -10,7 +10,7 @@ const TEXT = {
     `Завершено розділів: ${completed} / ${total}`,
 };
 
-export class CourseCardLocators extends BaseLocators {
+export class CourseCardComponentLocators extends BaseLocators {
   readonly title = this.root.getByTestId('dashboard-course-title');
   readonly statusBadge = this.root.getByTestId('dashboard-course-status');
   readonly chapters = this.root.getByTestId('dashboard-course-chapters');

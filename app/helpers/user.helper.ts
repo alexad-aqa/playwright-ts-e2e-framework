@@ -10,24 +10,26 @@ export async function loginAs(request: APIRequestContext, user: Role | Credentia
   return response;
 }
 
+/** Reads the new account's id from a successful sign-up response. */
+async function userIdFromSignUp(signUpResponse: APIResponse) {
+  const { user } = (await signUpResponse.json()) as { user: { id: string } };
+  expect(user.id, 'sign-up response should contain user id').toBeTruthy();
+  return user.id;
+}
+
 export async function signUpStudent(request: APIRequestContext, data = newUserData()) {
   const response = await new UserController(request).signUp(data);
   await expect(response).toBeOK();
-  const { user } = (await response.json()) as { user: { id: string } };
-  return { ...data, id: user.id };
+  return { ...data, id: await userIdFromSignUp(response) };
 }
 
-export async function deleteStudentById(adminRequest: APIRequestContext, userId: string) {
+/**
+ * Deletes a student by id, or the account a sign-up response created.
+ * A failed sign-up created no account, so there is nothing to delete.
+ */
+export async function deleteStudent(adminRequest: APIRequestContext, user: string | APIResponse) {
+  if (typeof user !== 'string' && !user.ok()) return;
+  const userId = typeof user === 'string' ? user : await userIdFromSignUp(user);
   const response = await new UserController(adminRequest).deleteUser(userId);
   await expect(response).toBeOK();
-}
-
-/** Cleans up after a sign-up attempt. Does nothing if no account was created. */
-export async function deleteStudentIfSignedUp(
-  adminRequest: APIRequestContext,
-  signUpResponse: APIResponse,
-) {
-  if (!signUpResponse.ok()) return;
-  const { user } = (await signUpResponse.json()) as { user: { id: string } };
-  await deleteStudentById(adminRequest, user.id);
 }
