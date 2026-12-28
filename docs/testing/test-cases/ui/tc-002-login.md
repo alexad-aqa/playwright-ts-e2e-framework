@@ -2,14 +2,16 @@
 
 > A user logs in with a correct email and password. Wrong or missing data is rejected.
 
-|               |                             |
-| ------------- | --------------------------- |
-| **ID**        | TC-002                      |
-| **Type**      | UI (one form)               |
-| **Priority**  | High                        |
-| **Who**       | Student                     |
-| **Automated** | Yes, all cases              |
-| **Spec**      | `tests/ui/login.ui.spec.ts` |
+|                 |                             |
+| --------------- | --------------------------- |
+| **ID**          | TC-002                      |
+| **Type**        | UI (one form)               |
+| **Priority**    | High                        |
+| **Severity**    | -                           |
+| **Automatable** | Yes                         |
+| **Who**         | Student                     |
+| **Automated**   | Yes, all cases              |
+| **Spec**        | `tests/ui/login.ui.spec.ts` |
 
 ## Before the test
 

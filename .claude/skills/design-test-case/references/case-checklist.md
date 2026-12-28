@@ -8,6 +8,8 @@ Check every case before handing it over. Fix what fails.
 - [ ] The case checks one rule or one flow. A case that needs "and" twice in its title should be split.
 - [ ] The level (`ui`, `api`, `e2e`, `db`) is the cheapest one that proves the rule.
 - [ ] **Requirement** says where the case comes from. **Risk** names an R# from `docs/testing/risk-analysis.md`, or `-`.
+- [ ] **Severity** and **Priority** are filled. They follow the risk's Impact and Priority, or Notes give the reason why not.
+- [ ] **Automatable** is `Yes`, or `No:` with the reason a test cannot check it.
 - [ ] The case does not repeat an existing one. Neighbours were checked in `docs/testing/test-cases/`.
 
 ## Steps and expected results

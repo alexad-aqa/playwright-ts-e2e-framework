@@ -36,10 +36,13 @@ Test cases are markdown files in `docs/testing/test-cases/<type>/TC-###-<slug>.m
 
 The **Status** row of the info table: `Draft` → `Approved` (human) → `Automated`. Older cases without a Status row count as automated when they say "Automated: Yes".
 
+**Severity**, **Priority** and **Automatable** are suggested by the planner and decided by the human in the review. Only approved cases go to the TMS. Cases the human does not approve stay `Draft`.
+
 ## Human gates: never skip
 
 - Do not set a case's Status to `Approved`. Only the human does, or `/publish-tests` after the human says so.
-- Automate only cases whose Status is `Approved`, and never on `main`: work on a feature branch.
+- `/publish-tests` shows the final list (to publish, left as Draft) and changes nothing before the human says yes.
+- The human chooses which approved cases to automate, by priority. Automate only cases whose Status is `Approved` and whose **Automatable** is not `No`, and never on `main`: work on a feature branch.
 - Every automated test goes through the `test-reviewer` agent before it is shown to the human. `/automate-test` does this. The agent review never replaces the human review.
 - Do not run `git commit`, `git push`, `git merge`, or open or merge a pull request. The human does these.
 - Do not read or print `.env.local`, `.env.webserver`, `.env.stg` or the contents of `playwright/.auth/`.

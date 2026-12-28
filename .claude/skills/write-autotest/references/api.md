@@ -47,5 +47,6 @@ Rows in `app/data/<name>.data.ts`: `{ id, description, payload, verify }`, with 
 ## Rules specific to API
 
 - Assert the status code and the body (`toMatchObject`, or the exact error from `API_ERRORS`). Add schema or header checks when the case asks for them.
-- Anything the test creates is removed in the test or by a fixture. Use `try`/`finally` when assertions come before the cleanup.
+- Users: prefer the fixtures from `app/fixtures/auth.ts` (see the fixture table in `docs/framework/architecture.md`). `newStudentSignUp` gives a new student and deletes it after the test. `newStudentLogin` gives an API context logged in as that student, for tests that need a live session (for example sign-out). `adminLogin` and `defaultStudentLogin` are the shared accounts: never sign them out or change them.
+- Anything the test creates is removed by a fixture when one fits. Otherwise remove it in the test, with `try`/`finally` when assertions come before the cleanup. If the case Notes name `try`/`finally` but a fixture does the same job, use the fixture and list it as an assumption.
 - Permission cases: call the same endpoint as a student, as admin and logged out, and assert 401 or 403 as the case says.

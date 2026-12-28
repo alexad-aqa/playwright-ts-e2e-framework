@@ -2,14 +2,16 @@
 
 > After sign-up, the database holds the right data: a lowercase email, the student role and no readable password.
 
-|               |                               |
-| ------------- | ----------------------------- |
-| **ID**        | TC-004                        |
-| **Type**      | Database check                |
-| **Priority**  | High                          |
-| **Who**       | Visitor                       |
-| **Automated** | Yes, all steps                |
-| **Spec**      | `tests/db/sign-up.db.spec.ts` |
+|                 |                               |
+| --------------- | ----------------------------- |
+| **ID**          | TC-004                        |
+| **Type**        | Database check                |
+| **Priority**    | High                          |
+| **Severity**    | -                             |
+| **Automatable** | Yes                           |
+| **Who**         | Visitor                       |
+| **Automated**   | Yes, all steps                |
+| **Spec**        | `tests/db/sign-up.db.spec.ts` |
 
 ## Before the test
 

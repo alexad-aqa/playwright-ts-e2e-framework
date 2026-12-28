@@ -18,6 +18,11 @@ Follow `CLAUDE.md` for the rules. This skill is the method.
    - Read one existing case of the same type first and copy its style: plain language, an info table, steps with "What happens" and "Expected result", Notes for developers.
    - Set **Status** to `Draft` and **Automated** to `No`.
    - Fill **Requirement** and **Risk** (R# from the risk analysis, or `-`).
+   - Suggest **Severity**, **Priority** and **Automatable**. These are suggestions for the human review, not decisions:
+     - **Severity** (`Critical / Major / Minor`): how bad it is for users if the checked behaviour breaks. Start from the risk's **Impact**: High → Critical, Medium → Major, Low → Minor.
+     - **Priority** (`High / Medium / Low`): how soon the case should run or be automated. Start from the risk's **Priority**.
+     - Change either one only with a one-line reason in Notes. With no risk (`-`), choose both from the requirement and give the reason in Notes.
+     - **Automatable**: `Yes`, or `No: <reason>` when a test cannot check it, for example a check by eye, an external email or a third-party service the tests cannot reach.
 7. **Check each case** against `references/case-checklist.md` and fix what fails.
 8. **Stop for review.** **Status** stays `Draft`. Approval is a human gate (see `CLAUDE.md`).
 
@@ -25,8 +30,8 @@ Follow `CLAUDE.md` for the rules. This skill is the method.
 
 A short summary:
 
-- a table of the new cases: ID, title, type, priority
+- a table of the new cases: ID, title, type, suggested severity, suggested priority, automatable, and the reason for each value that does not follow the risk or is `No`
 - the open questions and assumptions, which also go in each case's Notes
 - which coverage-matrix rows would change (do not edit the matrix)
 
-Then say that the human review is next.
+Then say that the human review is next: the human checks the cases and the suggested severity, priority and automatable values, then runs `/publish-tests` with the cases to approve.

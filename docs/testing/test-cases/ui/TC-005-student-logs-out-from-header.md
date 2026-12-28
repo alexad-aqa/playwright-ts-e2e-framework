@@ -7,6 +7,8 @@
 | **ID**          | TC-005                                                                                       |
 | **Type**        | UI (one screen)                                                                              |
 | **Priority**    | High                                                                                         |
+| **Severity**    | -                                                                                            |
+| **Automatable** | Yes                                                                                          |
 | **Who**         | Student                                                                                      |
 | **Status**      | Automated                                                                                    |
 | **Automated**   | Yes, all steps                                                                               |
